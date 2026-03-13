@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #ff6b6b;
+    --primary-light: #ff8e8e;
+    --bg-gradient: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-main: #4a4a4a;
+    --shadow: 0 12px 30px rgba(255, 107, 107, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Progress Bar - Fixed at top */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    z-index: 100;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+/* Layout Wrapper */
+.content-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 80px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* The Main Memory Card */
+.memory-box {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 30px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.handwritten {
+    font-family: 'Pacifico', cursive;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.question-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+/* Options Interaction */
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-btn {
+    background: white;
+    border: 2px solid #f0f0f0;
+    padding: 18px;
+    border-radius: 18px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.option-btn:active {
+    transform: scale(0.97);
+    border-color: var(--primary);
+    background: #fffafa;
+}
+
+/* Photo Display Area */
+.photo-frame {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    animation: revealPhoto 0.8s ease-out forwards;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.photo-caption {
+    padding: 15px 10px;
+    background: rgba(255, 107, 107, 0.05);
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+/* Next Button Styling */
+.next-btn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 18px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+    transition: all 0.3s ease;
+}
+
+.next-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 4px 10px rgba(255, 107, 107, 0.2);
+}
+
+/* Utilities & Animations */
+.hidden { display: none !important; }
+
+@keyframes revealPhoto {
+    0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.shake {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.heart-shape {
+    position: absolute;
+    bottom: -20px;
+    width: 12px;
+    height: 12px;
+    background: var(--primary);
+    transform: rotate(45deg);
+    opacity: 0.2;
+    animation: floatUp 7s linear infinite;
+}
+
+.heart-shape::before, .heart-shape::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: inherit;
+    border-radius: 50%;
+    position: absolute;
+}
+.heart-shape::before { top: -6px; left: 0; }
+.heart-shape::after { top: 0; left: -6px; }
+
+@keyframes floatUp {
+    to { transform: rotate(45deg) translateY(-110vh) scale(2); opacity: 0; }
+}

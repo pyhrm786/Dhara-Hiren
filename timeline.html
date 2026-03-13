@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Memories</title>
+    <link rel="stylesheet" href="css/timeline.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="timeline-page">
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <main class="content-wrapper">
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div class="memory-box" id="memoryBox">
+            <div id="questionSection">
+                <h2 class="handwritten text-pink">Do you remember?</h2>
+                <p id="questionText" class="question-title"></p>
+                <div id="optionsGrid" class="options-grid"></div>
+            </div>
+
+            <div id="photoSection" class="hidden">
+                <div class="photo-frame">
+                    <img id="memoryImage" src="" alt="Our Memory">
+                    <div class="photo-caption">
+                        <p id="captionText" class="handwritten text-pink" style="font-size: 1.5rem;"></p>
+                    </div>
+                </div>
+                <button onclick="nextQuestion()" class="next-btn">
+                    Next Memory
+                    <i data-lucide="heart" style="width:18px;"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+    <script src="script/timeline.js"></script>
+</body>
+</html>

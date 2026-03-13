@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>For My Love</title>
+        <link rel="stylesheet" href="css/index.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+    <body>
+
+        <div class="hearts-container" id="hearts"></div>
+
+        <header>
+            <h1 class="handwritten">Hello Dhara!!! My Love</h1>
+            <p>A secret world just for us...</p>
+        </header>
+
+        <main class="login-card">
+            <div id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="nickname" placeholder=" " required autocomplete="off">
+                    <label>Your Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="secret" placeholder=" " required>
+                    <label>Who do you Love</label>
+                </div>
+                <button type="submit" class="submit-btn" onclick="submit();">
+                    <span>Open My Heart</span>
+                    <i data-lucide="heart" class="btn-icon"></i>
+                </button>
+            </div>
+        </main>
+        <script src="script/index.js"></script>
+    </body>
+</html>
